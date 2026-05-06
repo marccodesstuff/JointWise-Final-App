@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;500;600;700&family=Lato:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Custom scrollbar styles for MRI viewer */
+  .mri-scrollbar::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  .mri-scrollbar::-webkit-scrollbar-track {
+    background: #e5e7eb;
+    border-radius: 6px;
+  }
+
+  .mri-scrollbar::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 6px;
+    border: 2px solid #e5e7eb;
+  }
+
+  .mri-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+
+  /* Enhanced default scrollbar styling */
+  *::-webkit-scrollbar {
+    width: 18px;
+    height: 18px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 9px;
+    border: 2px solid #cbd5e1;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, #3b82f6, #2563eb);
+    border-radius: 9px;
+    border: 3px solid #f1f5f9;
+    min-height: 40px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, #2563eb, #1d4ed8);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background: #1d4ed8;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Firefox scrollbar */
+  .mri-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 #e5e7eb;
+  }
+
+  /* Custom slider styles for slice navigation */
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .slider::-webkit-slider-thumb:hover {
+    background: #2563eb;
+  }
+
+  .slider::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  :root {
+    /* Font and typography variables */
+    --font-family: Inter, system-ui, -apple-system, sans-serif;
+    --base-font-size: 16px;
+
+    /* Enhanced light theme colors with more vibrant colors */
+    --background: 227 85% 97%; /* Light blue background */
+    --foreground: 222 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 4.9%;
+
+    --primary: 210 79% 51%; /* #1E88E5 */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 227 85% 94%; /* More blue tint */
+    --secondary-foreground: 222 84% 4.9%;
+
+    --muted: 227 85% 92%; /* Vibrant light blue background */
+    --muted-foreground: 215 16% 46.9%;
+
+    --accent: 199 98% 48%; /* #29B6F6 */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 30% 80%; /* More visible blue-tinted borders */
+    --input: 0 0% 100%; /* White input backgrounds */
+    --ring: 210 79% 51%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar specific colors - blue gradient */
+    --sidebar-background: 210 79% 51%; /* #1E88E5 */
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 211 100% 43%; /* #1565C0 */
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 79% 56%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 211 100% 43%;
+    --sidebar-ring: 210 79% 51%;
+
+    /* Medical app specific colors - enhanced vibrant palette */
+    --medical-blue: 210 79% 51%; /* #1E88E5 */
+    --medical-blue-dark: 211 100% 43%; /* #1565C0 */
+    --medical-blue-light: 210 96% 79%; /* #90CAF9 */
+    --medical-gray: 200 18% 46%; /* #90A4AE */
+    --medical-gray-light: 227 85% 95%; /* #E3F2FD */
+    --medical-gray-lighter: 227 85% 92%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --info: 199 98% 48%; /* #29B6F6 */
+
+    /* Enhanced color accents */
+    --green-accent: 142 76% 36%;
+    --orange-accent: 25 95% 53%;
+    --purple-accent: 262 83% 58%;
+    --teal-accent: 173 80% 40%;
+
+    /* Auth page specific colors */
+    --auth-bg: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    --auth-card: rgba(255, 255, 255, 0.95);
+  }
+
+  /* Dark theme with updated blue palette */
+  .dark {
+    --background: 209 100% 7%; /* #0b1220 */
+    --foreground: 0 0% 98%;
+
+    --card: 211 84% 11%; /* #0f1a2b */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 211 84% 11%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 210 96% 79%; /* #90CAF9 */
+    --primary-foreground: 209 100% 7%;
+
+    --secondary: 211 100% 15%; /* Similar to #102749 */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 211 100% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 199 98% 48%; /* #29B6F6 */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 211 84% 15%;
+    --input: 211 84% 15%;
+    --ring: 210 96% 79%;
+
+    --sidebar-background: 213 100% 32%; /* #0D47A1 */
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 210 96% 79%; /* #90CAF9 */
+    --sidebar-primary-foreground: 209 100% 7%;
+    --sidebar-accent: 207 90% 70%; /* #64B5F6 */
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 213 100% 32%;
+    --sidebar-ring: 210 96% 79%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-family);
+    font-size: var(--base-font-size);
+  }
+
+  /* Medical app specific utility classes */
+  .medical-sidebar {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--medical-blue)) 0%,
+      hsl(var(--medical-blue-dark)) 100%
+    );
+  }
+
+  .medical-card {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  .medical-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--medical-blue)) 0%,
+      hsl(var(--medical-blue-dark)) 100%
+    );
+  }
+
+  /* Custom scrollbar for medical app */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--medical-blue));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--medical-blue-dark));
+  }
+}

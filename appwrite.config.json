@@ -1,0 +1,17 @@
+{
+  "projectId": "project-jointwise",
+  "endpoint": "https://syd.cloud.appwrite.io/v1",
+  "sites": [
+    {
+      "$id": "jointwise-web-app",
+      "name": "JointWise Web App",
+      "framework": "nextjs",
+      "adapter": "ssr",
+      "timeout": 600,
+      "installCommand": "npm install --legacy-peer-deps --prefer-offline",
+      "buildCommand": "npm run build",
+      "outputDirectory": ".next",
+      "buildRuntime": "node-22"
+    }
+  ]
+}
